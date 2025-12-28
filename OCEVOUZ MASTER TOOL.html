@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCEVOUZ</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            color: #0a0a0a;
+        }
+
+        body.dark {
+            background: #0a0a0a;
+            color: #f5f5f5;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid #e0e0e0;
+            background: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        body.dark .header {
+            background: #1a1a1a;
+            border-color: #333;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .theme-btn {
+            padding: 8px 16px;
+            border: none;
+            background: #f0f0f0;
+            color: #0a0a0a;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        body.dark .theme-btn {
+            background: #333;
+            color: #f5f5f5;
+        }
+
+        .welcome {
+            height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .welcome h1 {
+            font-size: 32px;
+            letter-spacing: -1px;
+        }
+
+        .welcome p {
+            font-size: 16px;
+            color: #666;
+            margin: 0;
+        }
+
+        body.dark .welcome p {
+            color: #999;
+        }
+
+        .btn-enter {
+            padding: 12px 40px;
+            background: #0a0a0a;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 150ms ease;
+        }
+
+        body.dark .btn-enter {
+            background: #f5f5f5;
+            color: #0a0a0a;
+        }
+
+        .btn-enter:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .dashboard {
+            display: none;
+            padding: 40px;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            padding: 24px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 150ms ease;
+            border-top: 3px solid transparent;
+        }
+
+        body.dark .card {
+            background: #1a1a1a;
+            border-color: #333;
+        }
+
+        .card:hover {
+            border-color: #0a0a0a;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .card.sylvara {
+            border-top-color: #b85a7a;
+        }
+
+        .card.unmanipulable {
+            border-top-color: #8b3a3a;
+        }
+
+        .card.avenor {
+            border-top-color: #c49d3a;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+
+        .card p {
+            font-size: 12px;
+            color: #666;
+            margin: 0;
+        }
+
+        body.dark .card p {
+            color: #999;
+        }
+
+        .dashboard-chart-wrapper {
+            margin-top: 60px;
+            padding: 40px;
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+        }
+
+        body.dark .dashboard-chart-wrapper {
+            background: #1a1a1a;
+            border-color: #333;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: #0a0a0a;
+        }
+
+        body.dark .chart-title {
+            color: #f5f5f5;
+        }
+
+        .spider-conclusion-wrapper {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .spider-canvas-box {
+            flex: 0.5;
+            height: 300px;
+            position: relative;
+        }
+
+        .conclusion-box {
+            flex: 1;
+            padding: 28px;
+            background: #f9f9f9;
+            border-left: 4px solid #0a0a0a;
+            border-radius: 8px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        body.dark .conclusion-box {
+            background: #222;
+            border-left-color: #666;
+        }
+
+        .conclusion-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+            margin-bottom: 16px;
+        }
+
+        body.dark .conclusion-title {
+            color: #999;
+        }
+
+        .conclusion-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        body.dark .conclusion-text {
+            color: #ddd;
+        }
+
+        .tool-container {
+            display: none;
+            padding: 40px;
+        }
+
+        .tool-container.active {
+            display: block;
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .tool-header h2 {
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+
+        .btn-back {
+            padding: 8px 16px;
+            background: #f0f0f0;
+            color: #0a0a0a;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 150ms ease;
+        }
+
+        body.dark .btn-back {
+            background: #333;
+            color: #f5f5f5;
+        }
+
+        .btn-back:hover {
+            transform: scale(0.95);
+        }
+
+        .tool-main-wrapper {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .tool-sliders {
+            flex: 1;
+        }
+
+        .gauge-sidebar {
+            width: 300px;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .gauge-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        body.dark .gauge-card {
+            background: #1a1a1a;
+            border-color: #333;
+        }
+
+        .gauge-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        body.dark .gauge-title {
+            color: #999;
+        }
+
+        .gauge-canvas-wrapper {
+            height: 150px;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .gauge-value {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            color: #0a0a0a;
+        }
+
+        body.dark .gauge-value {
+            color: #f5f5f5;
+        }
+
+        .module-gauges {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .module-gauge {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        body.dark .module-gauge {
+            background: #222;
+        }
+
+        .module-gauge-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        body.dark .module-gauge-title {
+            color: #999;
+        }
+
+        .module-gauge-canvas {
+            height: 60px;
+            position: relative;
+            margin-bottom: 4px;
+        }
+
+        .module-gauge-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0a0a0a;
+        }
+
+        body.dark .module-gauge-value {
+            color: #f5f5f5;
+        }
+
+        .modules-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .module-section {
+            padding: 28px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: #ffffff;
+            border-top: 4px solid transparent;
+        }
+
+        body.dark .module-section {
+            background: #1a1a1a;
+            border-color: #333;
+        }
+
+        .module-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .module-subtitle {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        body.dark .module-subtitle {
+            color: #999;
+        }
+
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin-bottom: 0;
+        }
+
+        .slider-box {
+            padding: 28px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.dark .slider-box {
+            background: #1a1a1a;
+            border-color: #333;
+        }
+
+        .slider-box label {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #0a0a0a;
+        }
+
+        body.dark .slider-box label {
+            color: #f5f5f5;
+        }
+
+        .slider-box p {
+            font-size: 14px;
+            color: #666;
+            margin: 0 0 18px 0;
+            line-height: 1.5;
+        }
+
+        body.dark .slider-box p {
+            color: #aaa;
+        }
+
+        .slider-box input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #e0e0e0;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        body.dark .slider-box input[type="range"] {
+            background: #333;
+        }
+
+        .slider-box input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0a0a0a;
+            cursor: pointer;
+        }
+
+        body.dark .slider-box input[type="range"]::-webkit-slider-thumb {
+            background: #f5f5f5;
+        }
+
+        .slider-box input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #0a0a0a;
+            border: none;
+            cursor: pointer;
+        }
+
+        body.dark .slider-box input[type="range"]::-moz-range-thumb {
+            background: #f5f5f5;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #666;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        body.dark .slider-labels {
+            color: #999;
+        }
+
+        .value-display {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 700;
+            margin: 16px 0 20px 0;
+            line-height: 1;
+            color: #0a0a0a;
+        }
+
+        body.dark .value-display {
+            color: #f5f5f5;
+        }
+
+        .result-box {
+            padding: 40px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: #ffffff;
+            margin-bottom: 24px;
+            margin-top: 40px;
+        }
+
+        body.dark .result-box {
+            background: #1a1a1a;
+            border-color: #333;
+        }
+
+        .result-box h3 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        body.dark .result-box h3 {
+            color: #999;
+        }
+
+        .score-large {
+            font-size: 80px;
+            font-weight: 700;
+            margin: 20px 0;
+            line-height: 1;
+        }
+
+        .focus-box {
+            padding: 24px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            margin-top: 32px;
+            border-left: 4px solid #0a0a0a;
+        }
+
+        body.dark .focus-box {
+            background: #333;
+        }
+
+        .focus-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        body.dark .focus-label {
+            color: #999;
+        }
+
+        .focus-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0a0a0a;
+        }
+
+        body.dark .focus-value {
+            color: #f5f5f5;
+        }
+
+        .action-box {
+            padding: 28px;
+            background: #f5f5f5;
+            border-left: 4px solid #b85a7a;
+            border-radius: 8px;
+            margin-top: 28px;
+            line-height: 1.7;
+        }
+
+        body.dark .action-box {
+            background: #2a2a2a;
+        }
+
+        .action-box.unmanip {
+            border-left-color: #8b3a3a;
+        }
+
+        .action-box.avenor {
+            border-left-color: #c49d3a;
+        }
+
+        .action-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #666;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        body.dark .action-label {
+            color: #999;
+        }
+
+        .action-text {
+            font-size: 16px;
+            font-weight: 500;
+            color: #0a0a0a;
+            line-height: 1.6;
+        }
+
+        body.dark .action-text {
+            color: #f5f5f5;
+        }
+
+        .action-detail {
+            margin-top: 16px;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        body.dark .action-detail {
+            color: #ddd;
+        }
+
+        .action-detail p {
+            margin-bottom: 12px;
+        }
+
+        .action-detail strong {
+            font-weight: 600;
+            color: #0a0a0a;
+        }
+
+        body.dark .action-detail strong {
+            color: #f5f5f5;
+        }
+
+        .btn-reset {
+            margin-top: 24px;
+            padding: 10px 24px;
+            background: #0a0a0a;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 150ms ease;
+        }
+
+        body.dark .btn-reset {
+            background: #f5f5f5;
+            color: #0a0a0a;
+        }
+
+        .btn-reset:hover {
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 1200px) {
+            .tool-main-wrapper {
+                flex-direction: column;
+            }
+            .gauge-sidebar {
+                position: static;
+                width: 100%;
+            }
+            .sliders-grid {
+                grid-template-columns: 1fr;
+            }
+            .spider-conclusion-wrapper {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .module-gauges {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">OCEVOUZ</div>
+        <button class="theme-btn" id="themeBtn">Dark</button>
+    </div>
+
+    <div class="welcome" id="welcome">
+        <h1>Diagnostic Environment</h1>
+        <p>Assess your psychological frameworks</p>
+        <button class="btn-enter" onclick="enterDashboard()">Enter</button>
+    </div>
+
+    <div class="dashboard" id="dashboard">
+        <div class="cards-grid">
+            <div class="card sylvara" onclick="openTool('sylvara')">
+                <h3>Sylvara</h3>
+                <p>Rise & Integration Score</p>
+                <div style="margin-top: 16px; font-size: 24px; font-weight: 700;" id="score-sylvara">--</div>
+            </div>
+            <div class="card unmanipulable" onclick="openTool('unmanipulable')">
+                <h3>Unmanipulable</h3>
+                <p>Untouchability Score</p>
+                <div style="margin-top: 16px; font-size: 24px; font-weight: 700;" id="score-unmanipulable">--</div>
+            </div>
+            <div class="card avenor" onclick="openTool('avenor')">
+                <h3>Avenor</h3>
+                <p>Emotional Refinement Score</p>
+                <div style="margin-top: 16px; font-size: 24px; font-weight: 700;" id="score-avenor">--</div>
+            </div>
+        </div>
+
+        <div class="dashboard-chart-wrapper">
+            <div class="chart-title">Your Complete Assessment Picture</div>
+            <div class="spider-conclusion-wrapper">
+                <div class="spider-canvas-box">
+                    <canvas id="spiderChart"></canvas>
+                </div>
+                <div class="conclusion-box">
+                    <div class="conclusion-title">Your Overall Assessment</div>
+                    <div class="conclusion-text" id="conclusionText">Complete all assessments to reveal your integrated profile</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SYLVARA TOOL -->
+    <div class="tool-container" id="sylvara-tool">
+        <div class="tool-header">
+            <h2>Sylvara — Rise & Integration</h2>
+            <button class="btn-back" onclick="backToDashboard()">← Back</button>
+        </div>
+
+        <div class="tool-main-wrapper">
+            <div class="tool-sliders">
+                <div class="modules-container">
+                    <div class="module-section" style="border-top-color: #b85a7a;">
+                        <div class="module-title" style="color: #b85a7a;">Grounding & Frequency</div>
+                        <div class="module-subtitle">Foundation of your rise</div>
+                        <div class="sliders-grid">
+                            <div class="slider-box">
+                                <label>Disconnection from Noise</label>
+                                <p style="font-size: 11px; color: #666;">[How successfully do you pull away from external demands?]</p>
+                                <input type="range" min="1" max="10" value="5" id="syl-1" oninput="calcSylvara()">
+                                <div class="value-display" id="syl-1-val">5</div>
+                                <div class="slider-labels"><span>Overwhelmed</span><span>Isolated</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Sacred Me-Time Quality</label>
+                                <p style="font-size: 11px; color: #666;">[How deeply restorative is your personal time?]</p>
+                                <input type="range" min="1" max="10" value="5" id="syl-2" oninput="calcSylvara()">
+                                <div class="value-display" id="syl-2-val">5</div>
+                                <div class="slider-labels"><span>Superficial</span><span>Deeply Restful</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Emotional Stabilization</label>
+                                <p style="font-size: 11px; color: #666;">[How steady does your emotional state feel?]</p>
+                                <input type="range" min="1" max="10" value="5" id="syl-3" oninput="calcSylvara()">
+                                <div class="value-display" id="syl-3-val">5</div>
+                                <div class="slider-labels"><span>Reactive</span><span>Grounded</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="module-section" style="border-top-color: #b85a7a;">
+                        <div class="module-title" style="color: #b85a7a;">Inner Compass Trust</div>
+                        <div class="module-subtitle">Your true north</div>
+                        <div class="sliders-grid">
+                            <div class="slider-box">
+                                <label>Self-Reliance vs External</label>
+                                <p style="font-size: 11px; color: #666;">[How much do you trust your own judgment?]</p>
+                                <input type="range" min="1" max="10" value="5" id="syl-4" oninput="calcSylvara()">
+                                <div class="value-display" id="syl-4-val">5</div>
+                                <div class="slider-labels"><span>External</span><span>Self-Trusting</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Values Clarity</label>
+                                <p style="font-size: 11px; color: #666;">[How clear are you about what matters to you?]</p>
+                                <input type="range" min="1" max="10" value="5" id="syl-5" oninput="calcSylvara()">
+                                <div class="value-display" id="syl-5-val">5</div>
+                                <div class="slider-labels"><span>Confused</span><span>Crystal Clear</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Intuition Alignment</label>
+                                <p style="font-size: 11px; color: #666;">[Do your choices reflect your inner knowing?]</p>
+                                <input type="range" min="1" max="10" value="5" id="syl-6" oninput="calcSylvara()">
+                                <div class="value-display" id="syl-6-val">5</div>
+                                <div class="slider-labels"><span>Ignored</span><span>Honored</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="module-section" style="border-top-color: #b85a7a;">
+                        <div class="module-title" style="color: #b85a7a;">Momentum & Integration</div>
+                        <div class="module-subtitle">Where actions compound</div>
+                        <div class="sliders-grid">
+                            <div class="slider-box">
+                                <label>Consistency of Actions</label>
+                                <p style="font-size: 11px; color: #666;">[How consistently do you take intentional steps?]</p>
+                                <input type="range" min="1" max="10" value="5" id="syl-7" oninput="calcSylvara()">
+                                <div class="value-display" id="syl-7-val">5</div>
+                                <div class="slider-labels"><span>Sporadic</span><span>Habitual</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Progress Accumulation</label>
+                                <p style="font-size: 11px; color: #666;">[Do you track and acknowledge your wins?]</p>
+                                <input type="range" min="1" max="10" value="5" id="syl-8" oninput="calcSylvara()">
+                                <div class="value-display" id="syl-8-val">5</div>
+                                <div class="slider-labels"><span>Invisible</span><span>Visible</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Routine-Goal Alignment</label>
+                                <p style="font-size: 11px; color: #666;">[Do your daily routines support your goals?]</p>
+                                <input type="range" min="1" max="10" value="5" id="syl-9" oninput="calcSylvara()">
+                                <div class="value-display" id="syl-9-val">5</div>
+                                <div class="slider-labels"><span>Misaligned</span><span>Aligned</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gauge-sidebar">
+                <div class="gauge-card">
+                    <div class="gauge-title">Overall Score</div>
+                    <div class="gauge-canvas-wrapper">
+                        <canvas id="sylGaugeOverall"></canvas>
+                    </div>
+                    <div class="gauge-value" id="sylGaugeValue">50</div>
+                </div>
+                <div class="gauge-card">
+                    <div class="gauge-title">Module Breakdown</div>
+                    <div class="module-gauges">
+                        <div class="module-gauge">
+                            <div class="module-gauge-title">Grounding</div>
+                            <div class="module-gauge-canvas">
+                                <canvas id="sylGaugeGround"></canvas>
+                            </div>
+                            <div class="module-gauge-value" id="sylGaugeGroundVal">5</div>
+                        </div>
+                        <div class="module-gauge">
+                            <div class="module-gauge-title">Compass</div>
+                            <div class="module-gauge-canvas">
+                                <canvas id="sylGaugeCompass"></canvas>
+                            </div>
+                            <div class="module-gauge-value" id="sylGaugeCompassVal">5</div>
+                        </div>
+                        <div class="module-gauge">
+                            <div class="module-gauge-title">Momentum</div>
+                            <div class="module-gauge-canvas">
+                                <canvas id="sylGaugeMoment"></canvas>
+                            </div>
+                            <div class="module-gauge-value" id="sylGaugeMomentVal">5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-box">
+            <h3>Rise & Integration Score</h3>
+            <div class="score-large" id="syl-score">50</div>
+            <div class="focus-box">
+                <div class="focus-label">Your Primary Focus Area</div>
+                <div class="focus-value" id="syl-focus">Assess inputs</div>
+            </div>
+            <div class="action-box">
+                <div class="action-label">Your Personalized Pathway Forward</div>
+                <div class="action-text" id="syl-action">Complete all assessments to reveal your custom path</div>
+                <div class="action-detail" id="syl-action-detail" style="display: none;"></div>
+            </div>
+            <button class="btn-reset" onclick="resetSylvara()">Reset Assessment</button>
+        </div>
+    </div>
+
+    <!-- UNMANIPULABLE TOOL -->
+    <div class="tool-container" id="unmanipulable-tool">
+        <div class="tool-header">
+            <h2>Unmanipulable — Untouchability</h2>
+            <button class="btn-back" onclick="backToDashboard()">← Back</button>
+        </div>
+
+        <div class="tool-main-wrapper">
+            <div class="tool-sliders">
+                <div class="modules-container">
+                    <div class="module-section" style="border-top-color: #8b3a3a;">
+                        <div class="module-title" style="color: #8b3a3a;">Trigger Vulnerability</div>
+                        <div class="module-subtitle">Your entry points to manipulation</div>
+                        <div class="sliders-grid">
+                            <div class="slider-box">
+                                <label>Fear</label>
+                                <p style="font-size: 11px; color: #666;">[Do people use urgency or pressure to rush you?]</p>
+                                <input type="range" min="1" max="10" value="5" id="unm-1" oninput="calcUnmanipulable()">
+                                <div class="value-display" id="unm-1-val">5</div>
+                                <div class="slider-labels"><span>Immune</span><span>Vulnerable</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Guilt</label>
+                                <p style="font-size: 11px; color: #666;">[Do people remind you of past favors?]</p>
+                                <input type="range" min="1" max="10" value="5" id="unm-2" oninput="calcUnmanipulable()">
+                                <div class="value-display" id="unm-2-val">5</div>
+                                <div class="slider-labels"><span>Immune</span><span>Vulnerable</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Validation</label>
+                                <p style="font-size: 11px; color: #666;">[Do you seek approval to feel worthy?]</p>
+                                <input type="range" min="1" max="10" value="5" id="unm-3" oninput="calcUnmanipulable()">
+                                <div class="value-display" id="unm-3-val">5</div>
+                                <div class="slider-labels"><span>Immune</span><span>Vulnerable</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Belonging</label>
+                                <p style="font-size: 11px; color: #666;">[Do people use connection to control you?]</p>
+                                <input type="range" min="1" max="10" value="5" id="unm-4" oninput="calcUnmanipulable()">
+                                <div class="value-display" id="unm-4-val">5</div>
+                                <div class="slider-labels"><span>Immune</span><span>Vulnerable</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="module-section" style="border-top-color: #8b3a3a;">
+                        <div class="module-title" style="color: #8b3a3a;">Boundary Erosion</div>
+                        <div class="module-subtitle">How much others claim from you</div>
+                        <div class="sliders-grid">
+                            <div class="slider-box">
+                                <label>Energy Drain</label>
+                                <p style="font-size: 11px; color: #666;">[How drained do people's demands leave you?]</p>
+                                <input type="range" min="1" max="10" value="5" id="unm-5" oninput="calcUnmanipulable()">
+                                <div class="value-display" id="unm-5-val">5</div>
+                                <div class="slider-labels"><span>Protected</span><span>Depleted</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Time Availability</label>
+                                <p style="font-size: 11px; color: #666;">[How much of your schedule is claimed?]</p>
+                                <input type="range" min="1" max="10" value="5" id="unm-6" oninput="calcUnmanipulable()">
+                                <div class="value-display" id="unm-6-val">5</div>
+                                <div class="slider-labels"><span>Protected</span><span>Exploited</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Autonomy Loss</label>
+                                <p style="font-size: 11px; color: #666;">[How much are your decisions influenced?]</p>
+                                <input type="range" min="1" max="10" value="5" id="unm-7" oninput="calcUnmanipulable()">
+                                <div class="value-display" id="unm-7-val">5</div>
+                                <div class="slider-labels"><span>Independent</span><span>Controlled</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="module-section" style="border-top-color: #8b3a3a;">
+                        <div class="module-title" style="color: #8b3a3a;">Power Dynamics</div>
+                        <div class="module-subtitle">Threat level vs readiness</div>
+                        <div class="sliders-grid">
+                            <div class="slider-box">
+                                <label>Opposition Risk</label>
+                                <p style="font-size: 11px; color: #666;">[How dangerous is the situation?]</p>
+                                <input type="range" min="1" max="10" value="5" id="unm-8" oninput="calcUnmanipulable()">
+                                <div class="value-display" id="unm-8-val">5</div>
+                                <div class="slider-labels"><span>Low Risk</span><span>High Risk</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Personal Capacity</label>
+                                <p style="font-size: 11px; color: #666;">[How prepared are you?]</p>
+                                <input type="range" min="1" max="10" value="5" id="unm-9" oninput="calcUnmanipulable()">
+                                <div class="value-display" id="unm-9-val">5</div>
+                                <div class="slider-labels"><span>Low Capacity</span><span>High Capacity</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gauge-sidebar">
+                <div class="gauge-card">
+                    <div class="gauge-title">Overall Score</div>
+                    <div class="gauge-canvas-wrapper">
+                        <canvas id="unmGaugeOverall"></canvas>
+                    </div>
+                    <div class="gauge-value" id="unmGaugeValue">50</div>
+                </div>
+                <div class="gauge-card">
+                    <div class="gauge-title">Module Breakdown</div>
+                    <div class="module-gauges">
+                        <div class="module-gauge">
+                            <div class="module-gauge-title">Triggers</div>
+                            <div class="module-gauge-canvas">
+                                <canvas id="unmGaugeTrigger"></canvas>
+                            </div>
+                            <div class="module-gauge-value" id="unmGaugeTriggerVal">5</div>
+                        </div>
+                        <div class="module-gauge">
+                            <div class="module-gauge-title">Boundaries</div>
+                            <div class="module-gauge-canvas">
+                                <canvas id="unmGaugeBound"></canvas>
+                            </div>
+                            <div class="module-gauge-value" id="unmGaugeBoundVal">5</div>
+                        </div>
+                        <div class="module-gauge">
+                            <div class="module-gauge-title">Power</div>
+                            <div class="module-gauge-canvas">
+                                <canvas id="unmGaugePower"></canvas>
+                            </div>
+                            <div class="module-gauge-value" id="unmGaugePowerVal">5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-box">
+            <h3>Untouchability Score</h3>
+            <div class="score-large" id="unm-score">50</div>
+            <div class="focus-box">
+                <div class="focus-label">Your Primary Focus Area</div>
+                <div class="focus-value" id="unm-focus">Assess inputs</div>
+            </div>
+            <div class="action-box unmanip">
+                <div class="action-label">Your Defensive Strategy</div>
+                <div class="action-text" id="unm-action">Complete all assessments to reveal your path</div>
+                <div class="action-detail" id="unm-action-detail" style="display: none;"></div>
+            </div>
+            <button class="btn-reset" onclick="resetUnmanipulable()">Reset Assessment</button>
+        </div>
+    </div>
+
+    <!-- AVENOR TOOL -->
+    <div class="tool-container" id="avenor-tool">
+        <div class="tool-header">
+            <h2>Avenor — Emotional Refinement</h2>
+            <button class="btn-back" onclick="backToDashboard()">← Back</button>
+        </div>
+
+        <div class="tool-main-wrapper">
+            <div class="tool-sliders">
+                <div class="modules-container">
+                    <div class="module-section" style="border-top-color: #c49d3a;">
+                        <div class="module-title" style="color: #c49d3a;">Emotional Echo Recognition</div>
+                        <div class="module-subtitle">Tracing emotions to their source</div>
+                        <div class="sliders-grid">
+                            <div class="slider-box">
+                                <label>Tracing Feelings to Roots</label>
+                                <p style="font-size: 11px; color: #666;">[Can you trace your emotions back to their origin?]</p>
+                                <input type="range" min="1" max="10" value="5" id="ave-1" oninput="calcAvenor()">
+                                <div class="value-display" id="ave-1-val">5</div>
+                                <div class="slider-labels"><span>Surface Only</span><span>Deeply Traceable</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Understanding Messages</label>
+                                <p style="font-size: 11px; color: #666;">[How well do you understand emotions?]</p>
+                                <input type="range" min="1" max="10" value="5" id="ave-2" oninput="calcAvenor()">
+                                <div class="value-display" id="ave-2-val">5</div>
+                                <div class="slider-labels"><span>Confused</span><span>Crystal Clear</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Surface vs Deeper Emotions</label>
+                                <p style="font-size: 11px; color: #666;">[Can you detect layered emotions?]</p>
+                                <input type="range" min="1" max="10" value="5" id="ave-3" oninput="calcAvenor()">
+                                <div class="value-display" id="ave-3-val">5</div>
+                                <div class="slider-labels"><span>Unaware</span><span>Highly Aware</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="module-section" style="border-top-color: #c49d3a;">
+                        <div class="module-title" style="color: #c49d3a;">Emotional Audit Depth</div>
+                        <div class="module-subtitle">Mapping your emotional terrain</div>
+                        <div class="sliders-grid">
+                            <div class="slider-box">
+                                <label>Naming Emotions</label>
+                                <p style="font-size: 11px; color: #666;">[Can you name feelings precisely?]</p>
+                                <input type="range" min="1" max="10" value="5" id="ave-4" oninput="calcAvenor()">
+                                <div class="value-display" id="ave-4-val">5</div>
+                                <div class="slider-labels"><span>Vague</span><span>Precise</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Trigger Pattern Recognition</label>
+                                <p style="font-size: 11px; color: #666;">[Can you identify repeating triggers?]</p>
+                                <input type="range" min="1" max="10" value="5" id="ave-5" oninput="calcAvenor()">
+                                <div class="value-display" id="ave-5-val">5</div>
+                                <div class="slider-labels"><span>Blind Spots</span><span>Pattern Master</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Emotional Terrain Understanding</label>
+                                <p style="font-size: 11px; color: #666;">[How well do you know your emotional map?]</p>
+                                <input type="range" min="1" max="10" value="5" id="ave-6" oninput="calcAvenor()">
+                                <div class="value-display" id="ave-6-val">5</div>
+                                <div class="slider-labels"><span>Unknown</span><span>Well-Mapped</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="module-section" style="border-top-color: #c49d3a;">
+                        <div class="module-title" style="color: #c49d3a;">Refinement & Response Mastery</div>
+                        <div class="module-subtitle">The pause and the response</div>
+                        <div class="sliders-grid">
+                            <div class="slider-box">
+                                <label>Pause Capability</label>
+                                <p style="font-size: 11px; color: #666;">[Can you create a gap between feeling and reacting?]</p>
+                                <input type="range" min="1" max="10" value="5" id="ave-7" oninput="calcAvenor()">
+                                <div class="value-display" id="ave-7-val">5</div>
+                                <div class="slider-labels"><span>Instant React</span><span>Intentional Pause</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Emotional Regulation</label>
+                                <p style="font-size: 11px; color: #666;">[How well can you manage emotions?]</p>
+                                <input type="range" min="1" max="10" value="5" id="ave-8" oninput="calcAvenor()">
+                                <div class="value-display" id="ave-8-val">5</div>
+                                <div class="slider-labels"><span>Overwhelmed</span><span>Well-Regulated</span></div>
+                            </div>
+                            <div class="slider-box">
+                                <label>Conscious vs Reactive</label>
+                                <p style="font-size: 11px; color: #666;">[Do you respond thoughtfully?]</p>
+                                <input type="range" min="1" max="10" value="5" id="ave-9" oninput="calcAvenor()">
+                                <div class="value-display" id="ave-9-val">5</div>
+                                <div class="slider-labels"><span>Reactive</span><span>Conscious</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gauge-sidebar">
+                <div class="gauge-card">
+                    <div class="gauge-title">Overall Score</div>
+                    <div class="gauge-canvas-wrapper">
+                        <canvas id="aveGaugeOverall"></canvas>
+                    </div>
+                    <div class="gauge-value" id="aveGaugeValue">50</div>
+                </div>
+                <div class="gauge-card">
+                    <div class="gauge-title">Module Breakdown</div>
+                    <div class="module-gauges">
+                        <div class="module-gauge">
+                            <div class="module-gauge-title">Echo</div>
+                            <div class="module-gauge-canvas">
+                                <canvas id="aveGaugeEcho"></canvas>
+                            </div>
+                            <div class="module-gauge-value" id="aveGaugeEchoVal">5</div>
+                        </div>
+                        <div class="module-gauge">
+                            <div class="module-gauge-title">Audit</div>
+                            <div class="module-gauge-canvas">
+                                <canvas id="aveGaugeAudit"></canvas>
+                            </div>
+                            <div class="module-gauge-value" id="aveGaugeAuditVal">5</div>
+                        </div>
+                        <div class="module-gauge">
+                            <div class="module-gauge-title">Refinement</div>
+                            <div class="module-gauge-canvas">
+                                <canvas id="aveGaugeRefine"></canvas>
+                            </div>
+                            <div class="module-gauge-value" id="aveGaugeRefineVal">5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-box">
+            <h3>Emotional Refinement Score</h3>
+            <div class="score-large" id="ave-score">50</div>
+            <div class="focus-box">
+                <div class="focus-label">Your Primary Focus Area</div>
+                <div class="focus-value" id="ave-focus">Assess inputs</div>
+            </div>
+            <div class="action-box avenor">
+                <div class="action-label">Your Emotional Practice Path</div>
+                <div class="action-text" id="ave-action">Complete all assessments to reveal your journey</div>
+                <div class="action-detail" id="ave-action-detail" style="display: none;"></div>
+            </div>
+            <button class="btn-reset" onclick="resetAvenor()">Reset Assessment</button>
+        </div>
+    </div>
+
+    <script>
+        let spiderChart = null;
+        const gaugeCharts = {};
+        
+        const state = { sylvara: 50, unmanipulable: 50, avenor: 50 };
+
+        document.getElementById('themeBtn').addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            document.getElementById('themeBtn').textContent = 
+                document.body.classList.contains('dark') ? 'Light' : 'Dark';
+        });
+
+        function enterDashboard() {
+            document.getElementById('welcome').style.display = 'none';
+            document.getElementById('dashboard').classList.add('active');
+        }
+
+        function openTool(tool) {
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById(tool + '-tool').classList.add('active');
+            setTimeout(() => redrawToolGauges(tool), 100);
+        }
+
+        function backToDashboard() {
+            document.querySelectorAll('.tool-container').forEach(el => el.classList.remove('active'));
+            document.getElementById('dashboard').classList.add('active');
+            updateDashboard();
+        }
+
+        function updateDashboard() {
+            document.getElementById('score-sylvara').textContent = state.sylvara;
+            document.getElementById('score-unmanipulable').textContent = state.unmanipulable;
+            document.getElementById('score-avenor').textContent = state.avenor;
+            updateSpiderChart();
+            updateConclusion();
+        }
+
+        function drawGauge(canvasId, value, maxValue = 100, color = '#b85a7a') {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            
+            const ctx = canvas.getContext('2d');
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = Math.min(canvas.width, canvas.height) / 2.5;
+            const percentage = value / maxValue;
+
+            ctx.fillStyle = document.body.classList.contains('dark') ? '#222' : '#f9f9f9';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = document.body.classList.contains('dark') ? '#333' : '#e0e0e0';
+            ctx.lineWidth = 8;
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 8;
+            ctx.beginPath();
+            ctx.arc(centerX, centerY, radius, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * percentage);
+            ctx.stroke();
+        }
+
+        function redrawToolGauges(tool) {
+            if (tool === 'sylvara') {
+                const vals = [1,2,3,4,5,6,7,8,9].map(i => parseInt(document.getElementById('syl-' + i).value));
+                const grounding = (vals[0] + vals[1] + vals[2]) / 3;
+                const compass = (vals[3] + vals[4] + vals[5]) / 3;
+                const momentum = (vals[6] + vals[7] + vals[8]) / 3;
+                const total = Math.round((grounding + compass + momentum) / 3 * 10);
+                
+                drawGauge('sylGaugeOverall', total, 100, '#b85a7a');
+                drawGauge('sylGaugeGround', grounding * 10, 100, '#b85a7a');
+                drawGauge('sylGaugeCompass', compass * 10, 100, '#a67b99');
+                drawGauge('sylGaugeMoment', momentum * 10, 100, '#d97ea8');
+            } else if (tool === 'unmanipulable') {
+                const vals = [1,2,3,4,5,6,7,8,9].map(i => parseInt(document.getElementById('unm-' + i).value));
+                const triggers = (vals[0] + vals[1] + vals[2] + vals[3]) / 4;
+                const boundaries = (vals[4] + vals[5] + vals[6]) / 3;
+                const power = (vals[7] + vals[8]) / 2;
+                const total = Math.round((triggers + (10 - boundaries) + power) / 3 * 10);
+                
+                drawGauge('unmGaugeOverall', total, 100, '#8b3a3a');
+                drawGauge('unmGaugeTrigger', triggers * 10, 100, '#8b3a3a');
+                drawGauge('unmGaugeBound', boundaries * 10, 100, '#a85252');
+                drawGauge('unmGaugePower', power * 10, 100, '#c9747d');
+            } else if (tool === 'avenor') {
+                const vals = [1,2,3,4,5,6,7,8,9].map(i => parseInt(document.getElementById('ave-' + i).value));
+                const echo = (vals[0] + vals[1] + vals[2]) / 3;
+                const audit = (vals[3] + vals[4] + vals[5]) / 3;
+                const refinement = (vals[6] + vals[7] + vals[8]) / 3;
+                const total = Math.round((echo + audit + refinement) / 3 * 10);
+                
+                drawGauge('aveGaugeOverall', total, 100, '#c49d3a');
+                drawGauge('aveGaugeEcho', echo * 10, 100, '#c49d3a');
+                drawGauge('aveGaugeAudit', audit * 10, 100, '#d4b855');
+                drawGauge('aveGaugeRefine', refinement * 10, 100, '#e0c577');
+            }
+        }
+
+        function updateSpiderChart() {
+            const ctx = document.getElementById('spiderChart').getContext('2d');
+            
+            if (spiderChart) spiderChart.destroy();
+
+            spiderChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Sylvara\n(Rise & Integration)', 'Unmanipulable\n(Untouchability)', 'Avenor\n(Emotional Refinement)'],
+                    datasets: [{
+                        label: 'Your Assessment Score',
+                        data: [state.sylvara, state.unmanipulable, state.avenor],
+                        borderColor: '#b85a7a',
+                        backgroundColor: 'rgba(184, 90, 122, 0.15)',
+                        borderWidth: 2.5,
+                        pointBackgroundColor: '#b85a7a',
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scale: {
+                        min: 0,
+                        max: 100,
+                        beginAtZero: true,
+                        gridLines: {
+                            color: document.body.classList.contains('dark') ? '#333' : '#e0e0e0'
+                        },
+                        ticks: {
+                            color: document.body.classList.contains('dark') ? '#999' : '#666',
+                            backdropColor: 'transparent'
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            labels: {
+                                color: document.body.classList.contains('dark') ? '#999' : '#666'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateConclusion() {
+            const syl = state.sylvara;
+            const unm = state.unmanipulable;
+            const ave = state.avenor;
+            const avg = Math.round((syl + unm + ave) / 3);
+
+            let conclusion = '';
+            
+            if (avg < 40) {
+                const lowest = Math.min(syl, unm, ave);
+                let focus = '';
+                if (lowest === syl) focus = 'Your <strong>foundation is fragile</strong>. You need grounding and integration work.';
+                else if (lowest === unm) focus = 'Your <strong>boundaries are compromised</strong>. You need defensive strengthening.';
+                else focus = 'Your <strong>emotional awareness is limited</strong>. You need to build emotional clarity.';
+
+                conclusion = `
+                    <div style="margin-bottom: 16px;">
+                        <strong style="font-size: 15px; color: #0a0a0a;">Critical Development Phase (${avg}/100)</strong>
+                    </div>
+                    <p style="margin-bottom: 12px; line-height: 1.6;">
+                        Your overall score indicates you're at a foundational stage across all three frameworks. ${focus}
+                    </p>
+                    <div style="background: rgba(184, 90, 122, 0.1); padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                        <strong style="font-size: 13px;">Sylvara (Rise & Integration): ${syl}/100</strong>
+                        <p style="font-size: 13px; margin: 6px 0 0 0; color: #333;">Your grounding is unstable. External demands overwhelm your boundaries. You lack consistent daily practices. <strong>Action:</strong> Establish ONE non-negotiable 10-minute daily ritual (meditation, journaling, or solitude). This single anchor will stabilize everything else.</p>
+                    </div>
+                    <div style="background: rgba(139, 58, 58, 0.1); padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                        <strong style="font-size: 13px;">Unmanipulable (Untouchability): ${unm}/100</strong>
+                        <p style="font-size: 13px; margin: 6px 0 0 0; color: #333;">Your defenses are severely compromised. People's demands drain you. You struggle to say 'no'. <strong>Action:</strong> Identify the ONE person taking most energy. Practice saying "I need to think about that" before agreeing to requests. This pause creates space for conscious choice.</p>
+                    </div>
+                    <div style="background: rgba(196, 157, 58, 0.1); padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                        <strong style="font-size: 13px;">Avenor (Emotional Refinement): ${ave}/100</strong>
+                        <p style="font-size: 13px; margin: 6px 0 0 0; color: #333;">Your emotional awareness is reactive. You react before understanding. You can't name feelings clearly. <strong>Action:</strong> When you feel strongly, pause and write: "What emotion is this? Where does it come from? What does it need?" This simple practice builds emotional literacy.</p>
+                    </div>
+                    <p style="margin-top: 16px; font-size: 13px; font-style: italic; color: #666;">
+                        <strong>Your Path Forward:</strong> All three frameworks support each other. Grounding (Sylvara) makes boundaries possible (Unmanipulable). Boundaries create space for emotional work (Avenor). Start with ONE practice this week. Consistency matters more than perfection.
+                    </p>
+                `;
+            } else if (avg < 60) {
+                const scores = [{name: 'Sylvara', val: syl}, {name: 'Unmanipulable', val: unm}, {name: 'Avenor', val: ave}];
+                const sorted = [...scores].sort((a, b) => a.val - b.val);
+                const lowest = sorted[0].name;
+                const highest = sorted[2].name;
+
+                conclusion = `
+                    <div style="margin-bottom: 16px;">
+                        <strong style="font-size: 15px; color: #0a0a0a;">Building Phase (${avg}/100)</strong>
+                    </div>
+                    <p style="margin-bottom: 12px; line-height: 1.6;">
+                        You have moderate development across all three frameworks. <strong>${lowest}</strong> needs attention. <strong>${highest}</strong> is your strength—leverage it to develop weaker areas.
+                    </p>
+                    <div style="background: rgba(184, 90, 122, 0.1); padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                        <strong style="font-size: 13px;">Sylvara (Rise & Integration): ${syl}/100</strong>
+                        <p style="font-size: 13px; margin: 6px 0 0 0; color: #333;">
+                            ${syl < 50 ? 'You have grounding rituals but they\'re inconsistent. Progress happens but it\'s invisible. <strong>Action:</strong> Track ONE small win daily (checkmark on calendar). Celebrate weekly accumulation. Momentum emerges from visible progress.' : 'Your grounding is solid. You understand your values but struggle to align daily life. <strong>Action:</strong> Audit your week: Which 3 hours best reflect your values? Double down there.'}
+                        </p>
+                    </div>
+                    <div style="background: rgba(139, 58, 58, 0.1); padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                        <strong style="font-size: 13px;">Unmanipulable (Untouchability): ${unm}/100</strong>
+                        <p style="font-size: 13px; margin: 6px 0 0 0; color: #333;">
+                            ${unm < 50 ? 'Your boundaries exist but are porous. Some people access you easily; others can\'t. <strong>Action:</strong> Name your boundary: "I protect my energy" or "My time is precious." Repeat it when feeling drained. Consistency trains others to respect you.' : 'Your boundaries are generally intact. You recognize manipulation but occasionally miss subtle manipulation. <strong>Action:</strong> When drained, ask: "Did I say yes when I wanted to say no?" Use discomfort as a signal.'}
+                        </p>
+                    </div>
+                    <div style="background: rgba(196, 157, 58, 0.1); padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                        <strong style="font-size: 13px;">Avenor (Emotional Refinement): ${ave}/100</strong>
+                        <p style="font-size: 13px; margin: 6px 0 0 0; color: #333;">
+                            ${ave < 50 ? 'You recognize emotions but can\'t regulate them. You react before responding. <strong>Action:</strong> Practice the "5-second pause": When triggered, count slowly to 5 before speaking. This gap is where consciousness returns.' : 'You understand emotions well. Your pause is developing. <strong>Action:</strong> Deepen awareness: When calm, what emotion is underneath the surface emotion? (Anger often masks hurt; anxiety often masks powerlessness.)'}
+                        </p>
+                    </div>
+                    <p style="margin-top: 16px; font-size: 13px; font-style: italic; color: #666;">
+                        <strong>Integration:</strong> Your ${lowest} score limits your overall development. Imagine Sylvara as foundation, Unmanipulable as walls, Avenor as windows. Weak walls (Unmanipulable) let energy escape. Blocked windows (Avenor) create internal pressure. Choose ONE to strengthen this month.
+                    </p>
+                `;
+            } else if (avg < 75) {
+                conclusion = `
+                    <div style="margin-bottom: 16px;">
+                        <strong style="font-size: 15px; color: #0a0a0a;">Consolidation Phase (${avg}/100)</strong>
+                    </div>
+                    <p style="margin-bottom: 12px; line-height: 1.6;">
+                        Your frameworks are becoming solid. You have consistency and awareness. Now deepen: move from conscious effort to embodied practice.
+                    </p>
+                    <div style="background: rgba(184, 90, 122, 0.1); padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                        <strong style="font-size: 13px;">Sylvara (Rise & Integration): ${syl}/100</strong>
+                        <p style="font-size: 13px; margin: 6px 0 0 0; color: #333;">
+                            Your grounding is stable. Goals align with values. Progress is visible. <strong>Deepen:</strong> Move from tracking progress to <em>feeling</em> progress. Notice how alignment changes you internally, not just externally. What strength emerges from living your values?
+                        </p>
+                    </div>
+                    <div style="background: rgba(139, 58, 58, 0.1); padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                        <strong style="font-size: 13px;">Unmanipulable (Untouchability): ${unm}/100</strong>
+                        <p style="font-size: 13px; margin: 6px 0 0 0; color: #333;">
+                            Your boundaries are mostly intact. You recognize manipulation patterns. <strong>Deepen:</strong> Notice HOW people test your boundaries. What pattern repeats? Understanding the pattern lets you intercept it earlier. Your calm boundary becomes a model others respect.
+                        </p>
+                    </div>
+                    <div style="background: rgba(196, 157, 58, 0.1); padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                        <strong style="font-size: 13px;">Avenor (Emotional Refinement): ${ave}/100</strong>
+                        <p style="font-size: 13px; margin: 6px 0 0 0; color: #333;">
+                            Your pause is reliable. You regulate most emotions. <strong>Deepen:</strong> Move from managing emotions to learning from them. Your anger teaches about violated values. Your fear teaches about real threats. Your sadness teaches about what mattered. What is each emotion trying to teach you?
+                        </p>
+                    </div>
+                    <p style="margin-top: 16px; font-size: 13px; font-style: italic; color: #666;">
+                        <strong>The Next Level:</strong> You're transitioning from developing yourself to embodying these practices. Your presence becomes a quiet influence. People feel your groundedness, respect your boundaries, sense your emotional clarity. This is not final mastery—it's the foundation for deeper work.
+                    </p>
+                `;
+            } else {
+                conclusion = `
+                    <div style="margin-bottom: 16px;">
+                        <strong style="font-size: 15px; color: #0a0a0a;">Mastery Phase (${avg}/100)</strong>
+                    </div>
+                    <p style="margin-bottom: 12px; line-height: 1.6;">
+                        Your three frameworks are well-developed and integrated. You embody grounding, boundaries, and emotional wisdom. Your work now is deepening and sharing.
+                    </p>
+                    <div style="background: rgba(184, 90, 122, 0.1); padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                        <strong style="font-size: 13px;">Sylvara (Rise & Integration): ${syl}/100</strong>
+                        <p style="font-size: 13px; margin: 6px 0 0 0; color: #333;">
+                            You are grounded. Your choices reflect your values. Progress compounds visibly. <strong>Practice:</strong> Your stability becomes a beacon. Others feel your centeredness. Share how you maintain grounding without isolation. What practices keep you aligned?
+                        </p>
+                    </div>
+                    <div style="background: rgba(139, 58, 58, 0.1); padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                        <strong style="font-size: 13px;">Unmanipulable (Untouchability): ${unm}/100</strong>
+                        <p style="font-size: 13px; margin: 6px 0 0 0; color: #333;">
+                            Your defenses are strong and quiet. You recognize manipulation instantly. Your boundaries are invisible walls—firm but not harsh. <strong>Practice:</strong> Model healthy boundaries for those learning. Your calm "no" teaches more than words.
+                        </p>
+                    </div>
+                    <div style="background: rgba(196, 157, 58, 0.1); padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                        <strong style="font-size: 13px;">Avenor (Emotional Refinement): ${ave}/100</strong>
+                        <p style="font-size: 13px; margin: 6px 0 0 0; color: #333;">
+                            You have emotional wisdom. Your pause creates space for conscious response. Your emotional literacy is sophisticated. <strong>Practice:</strong> Teach by being. Your regulated presence helps others regulate themselves. Your emotional clarity becomes contagious.
+                        </p>
+                    </div>
+                    <p style="margin-top: 16px; font-size: 13px; font-style: italic; color: #666;">
+                        <strong>Your Influence:</strong> You've built yourself well. Now you naturally influence others toward their own grounding, boundaries, and awareness. This is not completion—it's the beginning of a deeper level where your work becomes invisible influence. Continue the practices. What you've built is real and lasting.
+                    </p>
+                `;
+            }
+
+            document.getElementById('conclusionText').innerHTML = conclusion;
+        }
+
+        // ========== ADVANCED DIAGNOSTIC ENGINE ==========
+        function analyzePattern(vals, framework) {
+            const mod1 = (vals[0] + vals[1] + vals[2]) / 3;
+            const mod2 = (vals[3] + vals[4] + vals[5]) / 3;
+            const mod3 = (vals[6] + vals[7] + vals[8]) / 3;
+            const avg = (mod1 + mod2 + mod3) / 3;
+            const modules = [
+                {name: framework === 'syl' ? 'Grounding' : framework === 'unm' ? 'Triggers' : 'Echo', score: mod1},
+                {name: framework === 'syl' ? 'Compass' : framework === 'unm' ? 'Boundaries' : 'Audit', score: mod2},
+                {name: framework === 'syl' ? 'Momentum' : framework === 'unm' ? 'Power' : 'Refinement', score: mod3}
+            ];
+            const sorted = [...modules].sort((a,b) => a.score - b.score);
+            return { mod1, mod2, mod3, avg, weakest: sorted[0], strongest: sorted[2], contradiction: sorted[2].score - sorted[0].score > 4, vals };
+        }
+
+        function genSylvaraDiagnostic(vals) {
+            const a = analyzePattern(vals, 'syl');
+            const {mod1, mod2, mod3, avg, weakest, strongest, contradiction} = a;
+            let text = '';
+            if (avg < 3.5) {
+                text = `Your foundation is fragile—disconnected from your own frequency. External noise dominates, and your nervous system runs reactive instead of grounded. This isn't weakness; it's a signal to return home. Sylvara teaches: before you rise, you must ground. Your grounding score (${Math.round(mod1)}/10) is your priority. Sacred me-time isn't luxury—it's architecture. Create one anchor: ten minutes daily where you exist without producing. No phone, no agenda, just breathing and being. Your emotional stabilization (${a.vals[2]}/10) shows reactivity. That's expected when ungrounded. But here's the opportunity: one ritual, protected fiercely, rebuilds your nervous system's ability to settle. From settlement comes clarity. From clarity comes momentum. The path: Start with one sacred ritual. Not meditation. Not performance. Just space where you're allowed to be still. Let everything else wait. Your foundation matters more than your productivity right now. Micro-practice: Ten minutes early morning or late evening. Same time daily. Sit, breathe, notice. That consistency is what rebuilds grounding from the inside out.`;
+            } else if (avg < 5) {
+                text = `You're building but inconsistently. Moments of clarity exist, then slip away. Your ${strongest.name} score (${Math.round(strongest.score)}/10) proves you CAN access grounded states. Your challenge: making them stick. Sylvara's insight: your wins feel invisible, so momentum feels impossible. Your Progress Accumulation score (${a.vals[7]}/10) confirms it—you're taking steps but not tracking them. That invisibility is demoralizing your nervous system. The opportunity is simple: visibility creates belief. Create a tracker—physical or digital—and mark one small win daily. Did you choose something consciously? Say no to something draining? Take intentional breaths? Mark it. Two weeks later, you'll see 14 marks. That visual proof rewires your system's trust in consistency. You're not aiming for perfection; you're building evidence of steadiness. ${contradiction ? `Notably, you're strong in ${strongest.name} but your ${weakest.name} lags. This means one part of your system is ready to move forward while another still needs stability. Work with both.` : 'Your pattern is relatively balanced—good sign.'} Micro-practice: Daily wins tracker + one grounding ritual. The combination rebuilds faster than willpower alone.`;
+            } else if (avg < 7) {
+                text = `Your foundation is solidifying. Real grounding exists, values clarify, momentum builds. But the gap between knowing and embodying persists. That's your deepening edge. Sylvara teaches: you're moving from conscious effort to embodied practice. Your nervous system is almost ready for this shift—integration hasn't fully locked in yet, but you're close. Examine where daily routine still contradicts your values. You know what matters, but are your hours reflecting that? Where does something still pull against everything else? Often it's one relationship, one habit, one obligation. The opportunity: double your aligned hours. Eliminate or renegotiate the compromised ones. This isn't about doing more; it's about coherence. When your actions match your values, energy stops leaking. ${contradiction ? `There's tension between ${strongest.name} and ${weakest.name}. This means your strength isn't yet fully supporting your growth. That integration is your next frontier.` : 'Your balance is strong—use it.'} Micro-practice: Weekly audit. Which hours felt aligned? Which felt compromised? Plan next week with that clarity.`;
+            } else {
+                text = `Your foundation is strong and nearly integrated. Grounding is stable, values clear, momentum real. You're embodying what you've learned. The risk now: isolation in your own peace. Sylvara's deepening: you've protected your peace well. Now, can you hold it while remaining open? That integration—staying grounded while engaged—is where mastery lives. Notice when your calm presence affects others. You're showing what's possible: stability without coldness, grounding without withdrawal. That's your influence now. The opportunity isn't more technique. It's letting your presence teach. People feel your steadiness and start believing in their own. Micro-practice: Notice moments when someone recognizes your grounded presence. Don't perform. Just observe how your stability becomes contagious.`;
+            }
+            return text;
+        }
+
+        function genUnmanipulableDiagnostic(vals) {
+            const a = analyzePattern(vals, 'unm');
+            const {mod1, mod2, mod3, avg, weakest, strongest, contradiction} = a;
+            let text = '';
+            if (avg < 3.5) {
+                text = `Your defenses are critical. You feel the manipulation coming but can't stop it. Triggers vulnerable (${Math.round(mod1)}/10), boundaries eroding (${Math.round(mod2)}/10)—this creates a dangerous pattern where awareness exists but power doesn't. Unmanipulable teaches: people manipulate because you make it easy. Not because you're weak—because you've learned to prioritize connection over safety. Your belonging score (${a.vals[3]}/10) shows how deeply this runs. Immediate intervention: identify ONE person taking most energy. That's your focus. With them, practice one phrase: "I need to think about that." Don't explain. Don't defend. Just delay. That pause breaks immediate manipulation and reminds you: you have choice. ${contradiction ? `You're highly aware of one module but vulnerable in another. This contradiction is itself protective—use awareness to build power.` : ''} Within two weeks, that one boundary rebuilds your baseline agency. Then we address the deeper pattern. Micro-practice: One phrase, repeated consistently. That's the shield. Master it with one person; it transfers everywhere.`;
+            } else if (avg < 5.5) {
+                text = `You see manipulation but can't stop it. Your triggers vulnerability (${Math.round(mod1)}/10) shows awareness—that's your strength. Your enforcement gap is the real issue. Unmanipulable's teaching: you're stuck between recognition and enforcement. You know the game but keep playing anyway. Usually because that person holds something you desperately need: stability, validation, connection. The opportunity: you don't need to leave or confront. You need to become less available. Boring is your shield. Respond slower, share less, give less emotion. When someone knows you might not respond immediately, urgency dies. That rebuilds your agency without dramatic confrontation. ${contradiction ? `Notably, you're strong in ${strongest.name} but weaker in ${weakest.name}. This gap shows where your defenses have cracks—that's where focus matters.` : ''} Micro-practice: "Slow response." Take 24 hours before replying to key people's requests. Notice anxiety decrease. Notice them adjust. That small delay is your power.`;
+            } else if (avg < 7.5) {
+                text = `Your foundation is mostly intact. Triggers no longer control you reflexively. You spot manipulation faster. But slippage still exists—usually with specific people or contexts. That's your precision point. Unmanipulable's frontier: move from defensive to strategic. Not just protecting, but influencing outcomes. Notice HOW each person tries to manipulate. One uses guilt. Another uses belonging. Another uses urgency. ${contradiction ? `You're strong in ${strongest.name} but less developed in ${weakest.name}. That gap is where people test you. Strengthen it.` : ''} The opportunity: document one repeated manipulation from each key person. When you see the pattern starting, execute your countermove before they fully deploy. You're anticipatory, not reactive. That's where power lives. Micro-practice: Predict their move. Meet it with calm clarity before it lands. That's mastery.`;
+            } else {
+                text = `Your defenses are strong and quiet. People feel your calm authority and hesitate before testing you. Manipulation fails not because you fight back, but because you're untouchable. Unmanipulable's mastery: you've achieved the untouchable mindset. People don't manipulate because they sense it's futile. Your peace is contagious. Your boundaries are models others want to copy. The deepening isn't harder defense—it's embodying it so completely that it becomes invisible. You're not performing strength; you ARE strength. Micro-practice: Notice how your presence helps others find safety AND clarity. You're showing what's possible. That's the gift of mastery.`;
+            }
+            return text;
+        }
+
+        function genAvenorDiagnostic(vals) {
+            const a = analyzePattern(vals, 'ave');
+            const {mod1, mod2, mod3, avg, weakest, strongest, contradiction} = a;
+            let text = '';
+            if (avg < 3.5) {
+                text = `You feel deeply but can't decode it. Every emotion hits like an external force. Emotional understanding (${Math.round(mod1)}/10) is minimal—you're overwhelmed, not emotionless. Echo Recognition (${a.vals[0]}/10) shows you can't trace feelings to roots yet. Avenor teaches: emotions are messages, not chaos. Your body is whispering constantly, but you haven't learned the language. The pre-awareness stage is just the beginning. Immediate intervention: Name it to tame it. When emotion hits hard, complete: "I feel ____ because ____." Even if wrong, naming moves emotion from chaos to comprehension. Your nervous system begins trusting emotions have meaning. The practice is small: daily journal. One sentence about what you felt and why. Five minutes. Not analysis. Just: "I felt hurt because someone dismissed me." That's it. Two weeks of this creates fundamental shift. You move from "I'm overwhelmed" to "I'm overwhelmed about something specific." That specificity is where power begins. Micro-practice: Five-minute daily journal. Name feeling and reason. That's your foundation.`;
+            } else if (avg < 5) {
+                text = `You're developing awareness but can't yet respond skillfully. You see what's happening, then react anyway. That gap is your frontier. Avenor's teaching: you're at the pause threshold. You can almost hold the space between feeling and reacting. Five more seconds of delay teaches your system: we have time. We're safe. We can respond instead of react. ${contradiction ? `You're strong in ${strongest.name} but weaker in ${weakest.name}. This means one part of your emotional system is developing faster. Work with the whole.` : ''} The opportunity: build your pause intentionally. When emotion rises, breathe for five seconds before acting. That's it. Low-stakes moments first—someone cuts you off in traffic, you breathe before honking. You're building the muscle. High-stakes moments come later. This is neuroplasticity. Each pause rewires your response capacity. Micro-practice: Five-second pause in low-stakes moments. Daily. Build the reflex.`;
+            } else if (avg < 7) {
+                text = `Your foundation solidifies. You understand emotions, you build pauses, and you're beginning to respond instead of react. Your emotional literacy is real. Mastery hasn't fully locked in yet, but deepening is ready. Avenor's frontier: move from managing emotions to learning FROM them. Anger shows violated boundaries. Sadness shows what mattered. Fear shows what you value. ${contradiction ? `There's tension between ${strongest.name} and ${weakest.name}. One part of your emotional world is developed; another still carries old patterns. That integration is your work now.` : ''} The deepening practice: when emotion arises, ask it: "What are you protecting? What should I know?" Listen like it's a wise teacher. You might discover anger guards something precious, fear warns about something real. This isn't weird. This is wisdom. Emotions have intelligence; they're just not logical. Micro-practice: Write a letter TO one recurring emotion. Ask questions. Answer as if you're the emotion speaking back. That dialogue deepens your relationship with yourself.`;
+            } else {
+                text = `Your emotional literacy is sophisticated. You understand emotions deeply, pause reliably, respond with awareness. Emotions don't disrupt you because you understand their wisdom. Avenor's mastery: anger is clarity. Sadness is depth. Fear is guidance. Joy is presence. You're in the wisdom phase. Your work isn't new technique—it's embodiment so deep it becomes invisible presence. People feel your emotional clarity and it calms them. You're modeling what's possible. The deepening: notice how your presence helps others feel safe enough to feel deeply. Don't force it. Just observe. You're becoming a container for others' wisdom too. Micro-practice: Sit with someone's pain without fixing it. Your presence is enough. That's the highest expression of this work.`;
+            }
+            return text;
+        }
+
+        function calcSylvara() {
+            const vals = [1,2,3,4,5,6,7,8,9].map(i => parseInt(document.getElementById('syl-' + i).value));
+            vals.forEach((v, i) => document.getElementById('syl-' + (i+1) + '-val').textContent = v);
+            const analysis = analyzePattern(vals, 'syl');
+            const avg = Math.round((analysis.mod1 + analysis.mod2 + analysis.mod3) / 3 * 10);
+            document.getElementById('syl-score').textContent = avg;
+            document.getElementById('sylGaugeValue').textContent = avg;
+            document.getElementById('sylGaugeGroundVal').textContent = Math.round(analysis.mod1);
+            document.getElementById('sylGaugeCompassVal').textContent = Math.round(analysis.mod2);
+            document.getElementById('sylGaugeMomentVal').textContent = Math.round(analysis.mod3);
+            state.sylvara = avg;
+            redrawToolGauges('sylvara');
+            updateSpiderChart();
+            updateConclusion();
+            const diagnostic = genSylvaraDiagnostic(vals);
+            document.getElementById('syl-focus').textContent = analysis.weakest.name;
+            document.getElementById('syl-action').textContent = 'Personalized Insight';
+            document.getElementById('syl-action-detail').innerHTML = '<p>' + diagnostic + '</p>';
+            document.getElementById('syl-action-detail').style.display = 'block';
+        }
+
+        function calcUnmanipulable() {
+            const vals = [1,2,3,4,5,6,7,8,9].map(i => parseInt(document.getElementById('unm-' + i).value));
+            vals.forEach((v, i) => document.getElementById('unm-' + (i+1) + '-val').textContent = v);
+            const analysis = analyzePattern(vals, 'unm');
+            const avg = Math.round((analysis.mod1 + (10-analysis.mod2) + analysis.mod3) / 3 * 10);
+            document.getElementById('unm-score').textContent = avg;
+            document.getElementById('unmGaugeValue').textContent = avg;
+            document.getElementById('unmGaugeTriggerVal').textContent = Math.round(analysis.mod1);
+            document.getElementById('unmGaugeBoundVal').textContent = Math.round(analysis.mod2);
+            document.getElementById('unmGaugePowerVal').textContent = Math.round(analysis.mod3);
+            state.unmanipulable = avg;
+            redrawToolGauges('unmanipulable');
+            updateSpiderChart();
+            updateConclusion();
+            const diagnostic = genUnmanipulableDiagnostic(vals);
+            document.getElementById('unm-focus').textContent = analysis.weakest.name;
+            document.getElementById('unm-action').textContent = 'Personalized Insight';
+            document.getElementById('unm-action-detail').innerHTML = '<p>' + diagnostic + '</p>';
+            document.getElementById('unm-action-detail').style.display = 'block';
+        }
+
+        function calcAvenor() {
+            const vals = [1,2,3,4,5,6,7,8,9].map(i => parseInt(document.getElementById('ave-' + i).value));
+            vals.forEach((v, i) => document.getElementById('ave-' + (i+1) + '-val').textContent = v);
+            const analysis = analyzePattern(vals, 'ave');
+            const avg = Math.round((analysis.mod1 + analysis.mod2 + analysis.mod3) / 3 * 10);
+            document.getElementById('ave-score').textContent = avg;
+            document.getElementById('aveGaugeValue').textContent = avg;
+            document.getElementById('aveGaugeEchoVal').textContent = Math.round(analysis.mod1);
+            document.getElementById('aveGaugeAuditVal').textContent = Math.round(analysis.mod2);
+            document.getElementById('aveGaugeRefineVal').textContent = Math.round(analysis.mod3);
+            state.avenor = avg;
+            redrawToolGauges('avenor');
+            updateSpiderChart();
+            updateConclusion();
+            const diagnostic = genAvenorDiagnostic(vals);
+            document.getElementById('ave-focus').textContent = analysis.weakest.name;
+            document.getElementById('ave-action').textContent = 'Personalized Insight';
+            document.getElementById('ave-action-detail').innerHTML = '<p>' + diagnostic + '</p>';
+            document.getElementById('ave-action-detail').style.display = 'block';
+        }
+
+        function resetSylvara() {
+            [1,2,3,4,5,6,7,8,9].forEach(i => document.getElementById('syl-' + i).value = 5);
+            calcSylvara();
+        }
+
+        function resetUnmanipulable() {
+            [1,2,3,4,5,6,7,8,9].forEach(i => document.getElementById('unm-' + i).value = 5);
+            calcUnmanipulable();
+        }
+
+        function resetAvenor() {
+            [1,2,3,4,5,6,7,8,9].forEach(i => document.getElementById('ave-' + i).value = 5);
+            calcAvenor();
+        }
+
+        // Initial calculations
+        calcSylvara();
+        calcUnmanipulable();
+        calcAvenor();
+    </script>
+</body>
+</html>
